@@ -24,6 +24,18 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
       
+    - name: Remove unused packages
+      if: 
+      uses: jlumbroso/free-disk-space@main
+      with:
+        tool-cache: true
+        android: false
+        dotnet: true
+        haskell: true
+        large-packages: true
+        docker-images: true
+        swap-storage: false
+
     - name: Set up environment
       run: |
         sudo apt-get update
